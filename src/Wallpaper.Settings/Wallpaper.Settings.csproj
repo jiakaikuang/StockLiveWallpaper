@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>StockLiveWallpaper</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+    <Version>0.1.6</Version>
+    <Product>Stock Live Wallpaper</Product>
+    <Description>US and Hong Kong stock quotes on the Windows desktop.</Description>
+    <StartupObject>Wallpaper.Settings.Program</StartupObject>
+    <!-- WPF owns the window and DPI setup. WinForms supplies only the tray control. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <ProjectReference Include="../Wallpaper.Core/Wallpaper.Core.csproj" />
+    <ProjectReference Include="../Wallpaper.Storage/Wallpaper.Storage.csproj" />
+    <ProjectReference Include="../Wallpaper.Providers.Gate/Wallpaper.Providers.Gate.csproj" />
+    <ProjectReference Include="../Wallpaper.Windows/Wallpaper.Windows.csproj" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <EmbeddedResource Include="$(WebAssetArchive)" LogicalName="Wallpaper.Settings.WebAssetArchive" Condition="'$(WebAssetArchive)' != ''" />
+    <Content Include="../Wallpaper.Web/dist/**" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" Condition="'$(WebAssetArchive)' == ''" />
+  </ItemGroup>
+</Project>

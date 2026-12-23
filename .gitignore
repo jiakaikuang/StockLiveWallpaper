@@ -1,0 +1,51 @@
+# Build, test and release outputs
+bin/
+obj/
+node_modules/
+dist/
+artifacts/
+outputs/
+TestResults/
+coverage/
+.build-*/
+*.exe
+*.zip
+*.pdb
+SHA256SUMS*.txt
+
+# Editor and machine settings
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# App profiles, exported preferences and market caches
+data/
+webview2/
+logs/
+settings.json
+settings.json.*
+stock-wallpaper-settings*.json
+portable.flag
+*.log
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.dmp
+
+# Local validation and deployment records
+/REFERENCE_RESEARCH.md
+/API_TEST_REPORT*.md
+/DESKTOP_TEST_REPORT*.md
+/PERFORMANCE*.md
+/HOTFIX_*.md
+/RELEASE_*.md
+app.json
+processes.json

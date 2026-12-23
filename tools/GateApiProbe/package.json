@@ -1,0 +1,13 @@
+{
+  "name": "gateapiprobe",
+  "version": "1.0.0",
+  "description": "Public Gate stock REST and CrossEx WebSocket measurement",
+  "private": true,
+  "scripts": {
+    "probe": "node probe.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "ws": "8.23.1"
+  }
+}

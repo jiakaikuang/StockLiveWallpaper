@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Wallpaper.Core/Wallpaper.Core.csproj" />
+    <Project Path="src/Wallpaper.Providers.Gate/Wallpaper.Providers.Gate.csproj" />
+    <Project Path="src/Wallpaper.Settings/Wallpaper.Settings.csproj" />
+    <Project Path="src/Wallpaper.Storage/Wallpaper.Storage.csproj" />
+    <Project Path="src/Wallpaper.Windows/Wallpaper.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Wallpaper.Tests/Wallpaper.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DesktopProbe/DesktopProbe.csproj" />
+    <Project Path="tools/RendererProbe/RendererProbe.csproj" />
+    <Project Path="tools/VisibilityProbe/VisibilityProbe.csproj" />
+  </Folder>
+</Solution>
