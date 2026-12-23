@@ -1,60 +1,79 @@
-# Stock Live Wallpaper 0.1.6
+<h1 align="center">
+  <img src="docs/images/stock-live-wallpaper.png" width="32" height="32" alt="" align="absmiddle">
+  Stock Live Wallpaper
+</h1>
 
-Stock Live Wallpaper 是一款 Windows 美股和港股动态壁纸。它在桌面图标下方运行 WebView2 页面，持续接收 Gate CrossEx 的公开行情，在原页面更新主图及自选股。可以在托盘暂停、恢复或退出壁纸，通过独立设置窗口管理 20 个默认自选股、主图和外观。
+<p align="center">在 Windows 桌面看美股、港股的分时走势。</p>
 
-## 下载 v0.1.6 · Windows x64
+<p align="center">
+  <strong><a href="https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Setup.exe">下载安装版</a></strong>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Portable.zip">便携版 ZIP</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jiakaikuang/StockLiveWallpaper/releases/tag/v0.1.6">v0.1.6</a>
+</p>
 
-| 版本 | 直接下载 | 使用方式 |
-| --- | --- | --- |
-| **安装版（推荐）** | [下载安装包 EXE · 55.7 MiB](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Setup.exe) | 双击安装，完成后从开始菜单打开 Stock Live Wallpaper。 |
-| 便携版 | [下载便携版 ZIP · 74.1 MiB](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Portable.zip) | 完整解压到可写目录，运行 `StockLiveWallpaper.exe`。 |
+![专业终端实机截图，左侧为英伟达分时走势，右侧为 12 只美股和港股的自选行情，使用演示数据](docs/images/terminal-0.1.6.png)
 
-[查看更新说明和 SHA-256 校验值](https://github.com/jiakaikuang/StockLiveWallpaper/releases/tag/v0.1.6) · [所有版本](https://github.com/jiakaikuang/StockLiveWallpaper/releases)
+<p align="center"><strong>专业终端</strong> · 演示行情 · <a href="docs/images/terminal-0.1.6.png">查看 4K 原图</a></p>
 
-如果只想使用壁纸，下载上方任一版本即可，无需编译源码。升级步骤见[画面与升级](#画面与升级)。
+## 第一次使用
 
-## 运行
+壁纸运行在主显示器的桌面图标下方。你可以照常打开文件、使用右键菜单，或从系统托盘切换布局。
 
-适用于 Windows 11 x64，需要 Microsoft Edge WebView2 Evergreen Runtime。Windows 10 19041 及以上为兼容目标，桌面嵌入尚缺实机验证。
+1. **选择版本。** Windows 11 x64 推荐使用[安装版（55.7 MiB）](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Setup.exe)，安装后从开始菜单打开。也可以下载[便携版（74.1 MiB）](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Portable.zip)，完整解压到可写目录后运行 `StockLiveWallpaper.exe`。
+2. **选一只股票做主图。** 在「自选股票」里按名称或代码搜索，添加后选中它，依次点击「设为主图」和「应用设置」。首次使用已有 20 只默认自选股，列表最多支持 50 只。
+3. **给桌面图标留位置。** 在「壁纸外观」中调整左侧预留空间和涨跌颜色，点击「应用设置」。关闭设置窗口后壁纸继续运行，双击系统托盘图标即可重新打开设置。
 
-- **安装版** `StockLiveWallpaper-0.1.6-win-x64-Setup.exe` 安装到当前用户，创建开始菜单快捷方式。没有 WebView2 时，它会运行包内的 Microsoft 官方 Evergreen 在线引导程序，需要联网。
-- **自行构建的单文件版** `StockLiveWallpaper-0.1.6.exe` 含 .NET Windows Desktop Runtime 和网页资源，需要系统提供 WebView2。本次 Release 提供安装版和便携版。
-- **便携版** `StockLiveWallpaper-0.1.6-win-x64-Portable.zip` 完整解压到可写目录，启动其中的 EXE。保留 `portable.flag` 后，数据存到同级 `data` 目录。正常退出后可整体移动。
+默认连接 Gate CrossEx。第一次打开时，分时线会随着报价到达逐步延伸。想立即预览完整曲线，可以在「行情数据源」中选择「演示 · 模拟行情」。本页两张截图均在 Windows 11 上运行 v0.1.6 时截取，使用内置演示行情。
 
-首次普通启动打开设置窗口，也同时尝试把壁纸嵌入桌面。关闭设置窗口后壁纸继续在托盘运行。通过托盘菜单可以重新打开设置、切换布局、打开预览、重连行情、暂停、恢复、打开日志或彻底退出。自启默认关闭，可在设置中开启，无需管理员身份。发生嵌入失败时，软件打开可关闭的预览，并继续尝试恢复桌面宿主。
+## 只看一只股票
 
-设置按名称或代码搜索目录，支持添加、移除和排序，设置主图，切换中文/英文及红涨绿跌/绿涨红跌，调整左侧留白，导入或导出 JSON。每日轮转日志和行情缓存保存在 `%LOCALAPPDATA%\StockLiveWallpaper`，便携版保存在随包目录。卸载保留用户配置和缓存。本版应用和安装包尚未进行代码签名。可使用 PowerShell 的 `Get-FileHash` 核对发布页列出的 SHA-256。
+右键点击托盘图标，选择「切换壁纸」→「极简行情」，即可隐藏自选列表。下图把左侧 10% 留给桌面图标，右侧留白。切回「专业终端」后，自选顺序保持不变。
 
-## 画面与升级
+![极简行情实机截图，左侧给桌面图标留出空间，主图显示小米集团的港币报价和分时走势，使用演示数据](docs/images/minimal-0.1.6.png)
 
-终端和极简壁纸使用白底、浅灰点状网格和深色文字。自选主图用深色细框标识。涨跌使用鲜红和青绿，数字采用更深的色调。涨跌方向沿用设置中的红涨绿跌或绿涨红跌。分时线和自选迷你线优先按最新报价相对昨收的方向着色。Gate 缺少可靠昨收时，线色比较本交易日已保留分时数据的首点与末点，主图标明“线色 · 相对分时首点”。首点可能是启动或恢复后的第一笔记录。首末持平或缺少可比较的分钟点时用中性灰色，日涨跌在缺少昨收时显示 N/A。
+<p align="center"><strong>极简行情</strong> · 演示行情 · <a href="docs/images/minimal-0.1.6.png">查看 4K 原图</a></p>
 
-自选列表用两行区分证券名称和市场代码，右侧依次显示最近最多 40 个有效分钟点的走势、原币价格和相对昨收的日涨跌幅。日涨跌缺少昨收时显示 N/A。列表高度不足时每 12 秒自动翻页。主图下方显示美股交易日的常规开盘，纽约时间 09:30，北京时间按纽约夏令时自动换算。节假日休市。行情来源位于主报价状态行。交易时间依据 [NYSE 交易时段](https://www.nyse.com/trade/hours-calendars)。
+## 桌面被遮挡时
 
-美股盘前价独立于最新价。仅收录由 Gate 确认为盘前、且报价时间属于同一纽约盘前交易日的真实观测，记录原币价格、日期、纽约时间与来源。正常开盘后可查看最近一次已记录的盘前价。可靠昨收缺失时日涨跌幅显示 N/A。首次安装或本地没有可核实记录时，盘前栏等待有效报价。
-
-升级前可通过设置导出 JSON 备份。从托盘退出旧版后，将新版安装至原目录。便携版升级时请保留原来的 `data` 目录和 `portable.flag`。程序沿用当前设置、自选排序和主图，并在首次读取时迁移旧行情缓存。
-
-## 自动暂停和降频
-
-| 主显示器状态 | 壁纸行为 |
+| 主屏状态 | 壁纸如何更新 |
 | --- | --- |
-| 桌面可见 | 每 200 毫秒合并一次变化，无行情变化时跳过行情推送。 |
-| 其他窗口合计遮挡至少 95% 的工作区 | 行情画面每 2 秒最多更新一次，暂停自选翻页和价格提示，时钟每 15 秒刷新。打开可见预览时保持正常更新。 |
-| 游戏、视频等占满全屏 | 隐藏壁纸，暂停向页面发送行情并请求 WebView2 挂起。 |
+| 桌面可见 | 每 200 毫秒合并一次行情变化，无变化时跳过更新。 |
+| 窗口合计遮挡至少 95% 的工作区 | 行情画面最多每 2 秒更新一次，暂停自选翻页和价格动效。可见的预览窗口仍正常刷新。 |
+| 全屏游戏或视频 | 自动暂停壁纸绘制，后台继续接收行情并更新缓存。退出全屏后补发最新快照。 |
 
-程序约每 650 毫秒检查一次主屏窗口，连续两次检测到全屏后才暂停。退出全屏后按当前遮挡情况恢复，补发一份最新行情快照。手动暂停、锁屏或系统休眠期间保持暂停。全屏或遮挡时，后台仍接收 Gate 行情并维护本地缓存。
+程序约每 650 毫秒检查一次主屏窗口，连续两次检测到全屏后暂停。手动暂停、锁屏和系统休眠优先。也可以从托盘手动暂停、恢复或彻底退出。
 
-单文件 EXE 关闭 .NET 程序集压缩，文件体积会较大。安装包和便携 ZIP 仍使用压缩。实际内存和显卡占用随屏幕分辨率、行情活跃度、WebView2 版本及预览窗口状态变化。
+## 安装、升级与行情说明
 
-## 行情行为
+<details>
+<summary><strong>系统要求、文件校验和旧版升级</strong></summary>
 
-- Gate 默认启用。股票代码来自原生 Stock 目录与 CrossEx 公共规则的交叉确认。美股展示 USD，港股展示 HKD，ETF 保留真实资产身份。指数点位暂不可用。
-- `ticker` 提供首次报价及供应商后续的有效更新。活跃的 `kline_1m` 可补充同一原生标的的一分钟 K 线收盘值，界面分别显示其来源和更新时间。分时轨迹记录收到的有效数据及本机可用缓存，开箱时可能只有一个点。
-- 数据源延迟、WebSocket 传输状态、交易时段与本地收包时间分别展示。无可靠交易时段时显示未知，缺少可靠昨收、成交量或涨跌幅时显示 `N/A`。因为供应商休市或缺少行情而出现空值时，仍可从设置手动进入显式标注的演示模式。演示行情与 Gate 缓存分开保存和展示。
-- Gate 访问范围、地区与使用方式受供应商条款约束。请查阅 [Gate 用户协议](https://www.gate.com/legal/user-agreement)。
+- **运行环境**　Windows 11 x64 和 Microsoft Edge WebView2 Evergreen Runtime。安装版检测到缺少 WebView2 时会联网运行 Microsoft 官方引导程序。Windows 10 19041 及以上为兼容目标，桌面嵌入仍待实机验证。
+- **安装与启动**　安装到当前用户，无需管理员权限。开机启动默认关闭，可从设置或托盘开启。桌面嵌入失败时，普通启动会打开预览并继续尝试恢复。
+- **文件校验**　本版应用和安装包尚未进行代码签名。可使用 PowerShell 的 `Get-FileHash` 核对[更新说明中的 SHA-256](https://github.com/jiakaikuang/StockLiveWallpaper/releases/tag/v0.1.6)。
+- **覆盖升级**　先在设置中导出 JSON 备份，再从托盘退出旧版。安装版覆盖到原目录，便携版保留原来的 `data` 目录和 `portable.flag`。升级会沿用设置、自选排序和主图。
+- **数据位置**　安装版的设置、缓存和轮转日志位于 `%LOCALAPPDATA%\StockLiveWallpaper`，便携版保存在同级 `data` 目录。卸载保留用户配置和缓存。
 
-## 从源码构建
+</details>
+
+<details>
+<summary><strong>分时线颜色、盘前报价和 N/A 的含义</strong></summary>
+
+- **涨跌颜色**　可切换红涨绿跌或绿涨红跌，也可切换中文或英文界面。主图和自选迷你线优先比较最新价与昨收。缺少可靠昨收时，线色比较本交易日保留的首末分时点，主图注明「线色 · 相对分时首点」。首末持平或数据不足时显示灰色。
+- **自选走势**　每只股票最多展示最近 40 个有效分钟点。列表高度不足时每 12 秒自动翻页。
+- **盘前报价**　美股盘前价与最新价分开显示。只有 Gate 确认交易时段、报价时间符合纽约盘前时段时才记录，开盘后可查看最近一次记录。没有可核实记录时保留等待提示。
+- **交易时间**　主图下方显示美股交易日的常规开盘时间。纽约时间 09:30 对应的北京时间随夏令时变化，节假日请参考 [NYSE 交易日历](https://www.nyse.com/trade/hours-calendars)。
+- **行情来源**　默认使用 Gate Stock 目录和 CrossEx 公共规则交叉确认代码。美股显示 USD，港股显示 HKD。ETF 保留基金身份，暂不提供指数点位。请遵守 [Gate 用户协议](https://www.gate.com/legal/user-agreement)及适用的地域和数据使用限制。
+- **数据缺失**　`ticker` 提供报价，活跃的 `kline_1m` 可补充同一标的一分钟 K 线的收盘值。界面标明来源和更新时间。缺少可靠昨收、日涨跌幅或成交量时显示 `N/A`。连接状态和上游数据延迟分别显示。演示行情和 Gate 缓存分开保存。
+
+</details>
+
+## 开发与测试
+
+<details>
+<summary><strong>从源码运行、构建安装包和便携版</strong></summary>
 
 在 Windows x64 上准备 .NET SDK 10.0.404（见 `global.json`）、Node.js 26、npm 11 和 Microsoft 官方 [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)，在源码根目录打开 PowerShell 7。
 
@@ -88,7 +107,12 @@ node tests/web-smoke/light-qa.mjs
 .\packaging\Build-Release.ps1 -Iscc (Get-Command ISCC.exe).Source
 ```
 
-## 在本机复测
+自行构建的单文件版包含 .NET Windows Desktop Runtime 和网页资源，仍需系统提供 WebView2。v0.1.6 关闭了单文件程序集压缩，EXE 因此更大。安装包和便携 ZIP 仍使用压缩。
+
+</details>
+
+<details>
+<summary><strong>在本机测试性能和行情连接</strong></summary>
 
 先从托盘退出运行中的壁纸。下面的命令使用独立数据目录启动发布版，默认连接 Gate。每次采样请使用新目录。对比版本时请保持分辨率、自选列表、窗口遮挡情况和采样时长一致，并确认两次均收到有效行情。报告留在本机，不应提交日志、用户配置或原始行情数据。
 
@@ -98,4 +122,6 @@ node tests/web-smoke/light-qa.mjs
 
 在 `app.json` 中核对行情接收和渲染状态，在 `processes.json` 中查看宿主及关联 WebView2 进程的采样结果。工作集求和可能重复计入共享页面，专用提交量与实际驻留内存也有区别。GPU 字段合计各引擎计数器，不能直接与任务管理器的整卡百分比比较。采样会开启诊断回执，日常使用默认关闭。
 
-[架构](ARCHITECTURE.md) · [更新记录](CHANGELOG.md) · [已知问题](KNOWN_ISSUES.md) · [第三方许可证](THIRD_PARTY_NOTICES.md)
+</details>
+
+[项目架构](ARCHITECTURE.md) · [更新记录](CHANGELOG.md) · [已知问题](KNOWN_ISSUES.md) · [第三方许可证](THIRD_PARTY_NOTICES.md) · [所有版本](https://github.com/jiakaikuang/StockLiveWallpaper/releases)
