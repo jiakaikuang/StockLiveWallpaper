@@ -2,17 +2,28 @@
 
 Stock Live Wallpaper 是一款 Windows 美股和港股动态壁纸。它在桌面图标下方运行 WebView2 页面，持续接收 Gate CrossEx 的公开行情，在原页面更新主图及自选股。可以在托盘暂停、恢复或退出壁纸，通过独立设置窗口管理 20 个默认自选股、主图和外观。
 
+## 下载 v0.1.6 · Windows x64
+
+| 版本 | 直接下载 | 使用方式 |
+| --- | --- | --- |
+| **安装版（推荐）** | [下载安装包 EXE · 55.7 MiB](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Setup.exe) | 双击安装，完成后从开始菜单打开 Stock Live Wallpaper。 |
+| 便携版 | [下载便携版 ZIP · 74.1 MiB](https://github.com/jiakaikuang/StockLiveWallpaper/releases/download/v0.1.6/StockLiveWallpaper-0.1.6-win-x64-Portable.zip) | 完整解压到可写目录，运行 `StockLiveWallpaper.exe`。 |
+
+[查看更新说明和 SHA-256 校验值](https://github.com/jiakaikuang/StockLiveWallpaper/releases/tag/v0.1.6) · [所有版本](https://github.com/jiakaikuang/StockLiveWallpaper/releases)
+
+如果只想使用壁纸，下载上方任一版本即可，无需编译源码。升级步骤见[画面与升级](#画面与升级)。
+
 ## 运行
 
 适用于 Windows 11 x64，需要 Microsoft Edge WebView2 Evergreen Runtime。Windows 10 19041 及以上为兼容目标，桌面嵌入尚缺实机验证。
 
 - **安装版** `StockLiveWallpaper-0.1.6-win-x64-Setup.exe` 安装到当前用户，创建开始菜单快捷方式。没有 WebView2 时，它会运行包内的 Microsoft 官方 Evergreen 在线引导程序，需要联网。
-- **单文件版** `StockLiveWallpaper.exe` 与 `StockLiveWallpaper-0.1.6.exe` 内容相同，含 .NET Windows Desktop Runtime 和网页资源。需要系统提供 WebView2。
+- **自行构建的单文件版** `StockLiveWallpaper-0.1.6.exe` 含 .NET Windows Desktop Runtime 和网页资源，需要系统提供 WebView2。本次 Release 提供安装版和便携版。
 - **便携版** `StockLiveWallpaper-0.1.6-win-x64-Portable.zip` 完整解压到可写目录，启动其中的 EXE。保留 `portable.flag` 后，数据存到同级 `data` 目录。正常退出后可整体移动。
 
 首次普通启动打开设置窗口，也同时尝试把壁纸嵌入桌面。关闭设置窗口后壁纸继续在托盘运行。通过托盘菜单可以重新打开设置、切换布局、打开预览、重连行情、暂停、恢复、打开日志或彻底退出。自启默认关闭，可在设置中开启，无需管理员身份。发生嵌入失败时，软件打开可关闭的预览，并继续尝试恢复桌面宿主。
 
-设置按名称或代码搜索目录，支持添加、移除和排序，设置主图，切换中文/英文及红涨绿跌/绿涨红跌，调整左侧留白，导入或导出 JSON。每日轮转日志和行情缓存保存在 `%LOCALAPPDATA%\StockLiveWallpaper`，便携版保存在随包目录。卸载保留用户配置和缓存。Windows 发布文件未加 Authenticode 签名，`SHA256SUMS.txt` 提供文件校验值。
+设置按名称或代码搜索目录，支持添加、移除和排序，设置主图，切换中文/英文及红涨绿跌/绿涨红跌，调整左侧留白，导入或导出 JSON。每日轮转日志和行情缓存保存在 `%LOCALAPPDATA%\StockLiveWallpaper`，便携版保存在随包目录。卸载保留用户配置和缓存。本版应用和安装包尚未进行代码签名。可使用 PowerShell 的 `Get-FileHash` 核对发布页列出的 SHA-256。
 
 ## 画面与升级
 
